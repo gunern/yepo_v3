@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import './Idols.css'
 
 function Idols({ idols, t }) {
   const [shuffledIdols, setShuffledIdols] = useState([]);
+  const scrollRef = useRef(null);
+  const autoScrollTimer = useRef(null);
 
   // Fisher-Yates shuffle algorithm
   const shuffleArray = (array) => {
@@ -21,9 +23,67 @@ function Idols({ idols, t }) {
     }
   }, [idols]);
 
+  const scroll = (direction) => {
+    if (scrollRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+      
+      if (direction === 'right') {
+        // If we are at the end (approx), loop back to start
+        if (scrollLeft + clientWidth >= scrollWidth - 10) {
+          scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          scrollRef.current.scrollTo({ 
+            left: scrollLeft + clientWidth / 2, 
+            behavior: 'smooth' 
+          });
+        }
+      } else {
+        // If we are at the start, loop to the end
+        if (scrollLeft <= 10) {
+          scrollRef.current.scrollTo({ left: scrollWidth, behavior: 'smooth' });
+        } else {
+          scrollRef.current.scrollTo({ 
+            left: scrollLeft - clientWidth / 2, 
+            behavior: 'smooth' 
+          });
+        }
+      }
+    }
+  };
+
+  useEffect(() => {
+    const startAutoScroll = () => {
+      autoScrollTimer.current = setInterval(() => {
+        scroll('right');
+      }, 2000);
+    };
+
+    const stopAutoScroll = () => {
+      if (autoScrollTimer.current) clearInterval(autoScrollTimer.current);
+    };
+
+    startAutoScroll();
+
+    return () => stopAutoScroll();
+  }, [shuffledIdols]);
+
   return (
-    <div id="idols" className="container fadeIn">
-      <div id="idol-grid" className="idol-grid">
+    <div id="idols" className="container fadeIn" 
+         onMouseEnter={() => { if (autoScrollTimer.current) clearInterval(autoScrollTimer.current); }}
+         onMouseLeave={() => {
+           autoScrollTimer.current = setInterval(() => {
+             scroll('right');
+           }, 2000);
+         }}>
+      <div className="carousel-controls">
+        <button className="carousel-btn prev" onClick={() => scroll('left')} aria-label="Previous">
+          ←
+        </button>
+        <button className="carousel-btn next" onClick={() => scroll('right')} aria-label="Next">
+          →
+        </button>
+      </div>
+      <div id="idol-grid" className="idol-grid" ref={scrollRef}>
         {shuffledIdols.map(([name, breed, gender, img], index) => (
           <Link
             key={name}

@@ -1,5 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
+
 :root {
   /* BRAND COLORS */
+
   --color-p1: #BA8C4A; /* Primary Gold/Brown */
   --color-s2: #F8DD7B; /* Soft Yellow */
   --color-s3: #C1D147; /* Lime Green */
@@ -21,7 +24,7 @@
 
   /* TYPOGRAPHY */
   --font-heading: 'Comfortaa', cursive;
-  --font-body: 'Manrope', sans-serif;
+  --font-body: 'Comfortaa', cursive;
 
   /* TRANSITIONS */
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
