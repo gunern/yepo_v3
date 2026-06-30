@@ -30,18 +30,6 @@ function App() {
                     <p className="hero-info-bar">{t.heroInfo}</p>
                     
                     <div className="hero-main-categories">
-                      <div className="category-card" onClick={() => document.getElementById('menu').scrollIntoView({ behavior: 'smooth' })}>
-                        <span className="cat-icon">🍦</span>
-                        <span className="cat-label">{t.sections.menu}</span>
-                      </div>
-                      <div className="category-card" onClick={() => document.getElementById('idols').scrollIntoView({ behavior: 'smooth' })}>
-                        <span className="cat-icon">🐶</span>
-                        <span className="cat-label">{t.sections.idols}</span>
-                      </div>
-                      <div className="category-card" onClick={() => alert('Coming Soon!')}>
-                        <span className="cat-icon">🛍️</span>
-                        <span className="cat-label">{t.sections.merch}</span>
-                      </div>
                     </div>
                   </div>
                   <div className="hero-visual">
