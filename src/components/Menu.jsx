@@ -1,7 +1,8 @@
 import React from 'react'
 import './Menu.css'
 
-function Menu({ menu, t }) {
+function Menu({ menu, t, lang = 'en' }) {
+  const isVietnamese = lang === 'vi'
   const tiers = [
     { key: 'sig_100k', title: 'Signature', price: '100k', className: 'tier-signature' },
     { key: 'pre_90k',  title: 'Premium',   price: '90k',  className: 'tier-premium' },
@@ -38,15 +39,19 @@ function Menu({ menu, t }) {
         {/* Drinks */}
         <div className="drinks-section">
           <div className="drinks-header">
-            <h3>{t.sections.menu === 'Thực đơn' ? 'Đồ uống' : 'Drinks'}</h3>
+            <h3>{isVietnamese ? 'Đồ uống' : 'Drinks'}</h3>
           </div>
           <div className="drinks-grid">
-            {menu.drk.map(([name, price]) => (
-              <div key={name} className="drink-item">
-                <span className="drink-name">{name}</span>
-                <span className="drink-price">{price === 0 ? (t.sections.menu === 'Thực đơn' ? 'Miễn phí' : 'Free') : `${price}k`}</span>
-              </div>
-            ))}
+            {menu.drk.map(([viName, enName, price]) => {
+              const name = isVietnamese ? viName : enName
+
+              return (
+                <div key={viName} className="drink-item">
+                  <span className="drink-name">{name}</span>
+                  <span className="drink-price">{price === 0 ? (isVietnamese ? 'Miễn phí' : 'Free') : `${price}k`}</span>
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>

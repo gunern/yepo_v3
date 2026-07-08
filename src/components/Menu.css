@@ -55,7 +55,7 @@
 
 .ice-card {
   background: var(--color-white);
-  border-radius: var(--radius-lg);
+  border-radius: 32px;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   transition: var(--transition-smooth);
@@ -69,10 +69,16 @@
   border-color: var(--color-primary);
 }
 
+.ice-image-wrapper {
+  padding: 16px 16px 0;
+}
+
 .ice-card img {
   width: 100%;
   aspect-ratio: 1/1;
   object-fit: cover;
+  border-radius: 28px;
+  display: block;
   margin-bottom: 1rem;
   transition: var(--transition-smooth);
 }

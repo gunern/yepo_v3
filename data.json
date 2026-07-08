@@ -20,12 +20,16 @@
       ]
     },
     "drk": [
-      ["Signature Drink 1", 0.00],
-      ["Signature Drink 2", 0.00],
-      ["Signature Drink 3", 0.00],
-      ["Signature Drink 4", 0.00],
-      ["Signature Drink 5", 0.00],
-      ["Signature Drink 6", 0.00]
+      ["Bạc xỉu", "Bac Xiu", 80],
+      ["Cafe sữa", "Vietnamese Milk Coffee", 80],
+      ["Cafe đen", "Vietnamese Black Coffee", 80],
+      ["Cada ủ lạnh", "Cold Brew Cada", 80],
+      ["Affogato", "Affogato", 80],
+      ["Soda dâu thanh long", "Strawberry Dragon Fruit Soda", 80],
+      ["Soda việt quất đậu biếc", "Blueberry Butterfly Pea Soda", 80],
+      ["Trà oloong cam", "Orange Oolong Tea", 80],
+      ["Nước cam detox", "Orange Detox Juice", 80],
+      ["Trà hắc mai biển", "Sea Buckthorn Tea", 80]
     ]
   },
   "idol": [

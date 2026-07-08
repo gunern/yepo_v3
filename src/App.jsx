@@ -11,7 +11,7 @@ import translations from './translations'
 import './App.css'
 
 function App() {
-  const [lang, setLang] = useState('vi');
+  const [lang, setLang] = useState('en');
   const t = translations[lang];
 
   return (
@@ -57,7 +57,7 @@ function App() {
 
               <div id="menu" className="fadeIn">
                 <h2 className="section-title">{t.sections.menu}</h2>
-                <Menu menu={data.menu} t={t} />
+                <Menu menu={data.menu} t={t} lang={lang} />
               </div>
             </div>
           } />
