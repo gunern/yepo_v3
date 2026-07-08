@@ -2,7 +2,7 @@
   "menu": {
     "ice": {
       "sig_100k": [
-        ["Ice1", "s1.jpg"],
+        ["Ice1", "ice1.png"],
         ["Ice2", "s2.jpg"],
         ["Ice3", "s3.jpg"]
       ],
