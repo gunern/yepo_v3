@@ -33,9 +33,9 @@ function App() {
                     </div>
                   </div>
                   <div className="hero-visual">
-                     <div className="video-placeholder">
+                     <div className="video-placeholder" aria-label="Video: Happy Dogs & Gelato">
                         <span className="play-icon">▶</span>
-                        <p>Video: Happy Dogs & Gelato</p>
+                        <img src="/greet.jpeg" alt="Happy dogs and gelato at YEPO" />
                      </div>
                   </div>
                 </div>
